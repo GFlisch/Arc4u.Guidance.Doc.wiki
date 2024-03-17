@@ -1,30 +1,63 @@
-Welcome to the Arc4u.Guidance.Doc wiki!
+# Welcome to the Arc4u.Guidance.Doc wiki!
 
-The Guidance is a visual studio extension available from the marketplace.
+The Guidance is a visual studio 2022 extension available from the marketplace [Arc4u](https://marketplace.visualstudio.com/items?itemName=Arc4u.Guidance2022-2)
 
-The Guidance is helping you to build a micro-services architecture integrating all the technologies in an easy way!
+As the name of the product suggests, this product guides the developer in the realization of an application.  
 
-What are the technologies used by the Guidance and the [Arc4u framework](https://github.com/gflisch/arc4u).
+**Guidance takes architecture and technology choices to allow a development team to focus on the business side of the problem and not all the technical aspects.**  
 
-For the backend:  
-Yarp for the Api Gateway + Authentication with OpenID Connect  
-.Net 8  
-Arc4u.  
-HealthChecks  
-Serilog  
-OpenTelemetry  
-gRPC  
-Rest  
-Dapr.io => Messaging with more than 15 platforms: RabbitMQ, Kafka, KubeMQ, etc...  
-Cache: Redis,Sql, Memory, dapr => more than 10 caches  
-Sql (EF Core), MongoDB  
-Hangfire => for scheduling  
+To ease the integration of all the technologies used by the Guidance the [Arc4u framework](https://github.com/gflisch/arc4u) is used.
+*Arc4u is a no-nonsense framework that makes it easier to use technology or makes abstraction, dependence on certain technologies easier.* 
+
+### Global concept:
+
+Arrows must be considered as double direction.  
+Micro-services architecture is not limited to 2 services (no limit...)  
+
+```mermaid
+stateDiagram
+direction LR
+    External_services --> Gtw : Rest + gRPC
+    Blazor -->Gtw : Rest
+    Wpf -->Gtw : Rest + gRPC
+    Gtw-->Service1 : Rest + gRPC
+    Gtw-->Service2 : Rest + gRPC
+```
+
+#### Technologies:
+
+**Gateway:**
+- .Net core 8 service with Yarp (Rest and gRPC).  
+- Arc4u
+- Support Health checks.  
+- Add Health checks UI.
+- Perform OAuth2 and OpenID Connect authentication
+- OpenTelemetry
+
+**Services:**
+- .Net core 8 services.
+- Arc4u.
+- Serilog.
+- Health checks.
+- OpenTelemetry.
+- Rest and gRPC.
+- Sql Server (Ef Core with migration tool).
+- MongoDB.
+- Hangfire (scheduling).
+- Cache: IDiscribute Cache + Dapr.io
+- PubSub: Dapr.io.
+- OAuth2.
+
+### Deployment.
+Support:
+- Kubernetes.
+- Windows Servers:
+    - IIS.
+    - NT Service.
   
-Deployment on K8s, on prem windows server (IIS or NT Service).  
-Support any standard OpenID Connect/OAuth2 token provider.  
-  
-For the frontend:  
-Blazor.  
-Wpf.  
+## Community contribution.
+
+See: [Dapr Community Call 79.](https://youtu.be/bxpknTbH800?si=q49kLY_UX35A37LT)
+See  [Dapr Conference Day 2024](https://youtu.be/4Z-501lzj4A?si=ool3A1d8R4bvvwQS)
 
 
